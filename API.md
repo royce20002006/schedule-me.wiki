@@ -132,7 +132,7 @@ Body:
   }
 }
 ```
-##. Update a schedule
+## Update a schedule
 
 Updates and returns an existing schedule.
 
