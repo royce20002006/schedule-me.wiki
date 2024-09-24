@@ -59,8 +59,8 @@ Body:
 "Schedule": [
   {
       "id": 1,
-      "start_time": 1:00,
-      "end_time": 8:00,
+      "start_time": "1:00",
+      "end_time": "8:00",
       "date": "01-20-2024",
       "user_id": 2,
       "createdAt": "2021-11-19 20:39:36",
@@ -86,8 +86,8 @@ Body:
 ```json
 {
       "id": 1,
-      "start_time": 1:00,
-      "end_time": 8:00,
+      "start_time": "1:00",
+      "end_time": "8:00",
       "date": "01-20-2024",
       "user_id": 2,
       "createdAt": "2021-11-19 20:39:36",
@@ -105,8 +105,8 @@ Body:
 ```json
 {
       "id": 1,
-      "start_time": 1:00,
-      "end_time": 8:00,
+      "start_time": "1:00",
+      "end_time": "8:00",
       "date": "01-20-2024",
       "user_id": 2,
       "createdAt": "2021-11-19 20:39:36",
@@ -151,14 +151,14 @@ Body:
 ```json
 {
       "id": 1,
-      "start_time": 1:00,
-      "end_time": 8:00,
+      "start_time": "1:00",
+      "end_time": "8:00",
       "date": "01-20-2024",
       "user_id": 2,
       "createdAt": "2021-11-19 20:39:36",
       "updatedAt": "2021-11-19 20:39:36",
     } 
-```json  
+```
 Successful Response
 
 Status Code: 200
@@ -170,8 +170,8 @@ Body:
 ```json 
 {
       "id": 1,
-      "start_time": 1:00,
-      "end_time": 8:00,
+      "start_time": "1:00",
+      "end_time": "8:00",
       "date": "01-20-2024",
       "user_id": 2,
       "createdAt": "2021-11-19 20:39:36",
@@ -233,8 +233,8 @@ Body:
 ```json
 {
       "id": 1,
-      "start_time": 1:00,
-      "end_time": 8:00,
+      "start_time": "1:00",
+      "end_time": "8:00",
       "date": "01-20-2024",
       "user_id": 2,
       "createdAt": "2021-11-19 20:39:36",
