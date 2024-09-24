@@ -20,6 +20,7 @@ Headers:
 Content-Type: application/json
 Body:
 
+```json
 {
   "Schedules": [
     {
@@ -33,6 +34,7 @@ Body:
     }
   ]
 }
+```
 Get schedule by date
 
 Returns schedule for the date given
