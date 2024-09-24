@@ -1,491 +1,622 @@
-# Schedules
+# Schedule Me
 
-## Get all schedules
 
-Returns all the schedules.
+## Schedule
 
-Require Authentication: false
+### Get all Schedules
 
-Request
+Returns all the Schedules.
 
-Method: GET
-URL: /api/schedules
-Body: none
-Successful Response
+* Require Authentication: false
+* Request
+  <!--!!START SILENT -->
+  * Method: GET
+  * URL: /api/schedules
+  <!--!!END -->
+  <!--!!ADD -->
+  <!-- * Method: ? -->
+  <!-- * URL: ? -->
+  <!--!!END_ADD -->
+  * Body: none
 
-Status Code: 200
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-Headers:
-
-Content-Type: application/json
-Body:
-
-```json
-{
-  "Schedules": [
+    ```json
     {
-      "id": 1,
-      "start_time": "1:00",
-      "end_time": "8:00",
-      "date": "01-20-2024",
-      "user_id": 2,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36",
+      "Schedules": [
+        {
+          "id": 1,
+          "day": "2021-11-19 20:39:36",
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+          Shifts: [
+            {
+             "id": 1,
+             "startTime": "10:30",
+             "endTime": "15:30",
+             "userId": 1,
+             "createdAt": "2021-11-19 20:39:36",
+             "updatedAt": "2021-11-19 20:39:36"
+            }
+           ]
+        }
+      ]
     }
-  ]
-}
-```
-## Get schedule by id
+    ```
 
-Returns schedule for the id given
-
-Require Authentication: false
-
-Request
-
-Method: GET
-URL: /api/schedules/:id
-Body: none
-Successful Response
-
-Status Code: 200
-
-Headers:
-
-Content-Type: application/json
-Body:
-```json
-{
-"Schedule": [
-  {
-      "id": 1,
-      "start_time": "1:00",
-      "end_time": "8:00",
-      "date": "01-20-2024",
-      "user_id": 2,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36",
-    }
-]
-}
-```
-## Create a Schedule
+### Create a Schedule
 
 Creates and returns a new Schedule.
 
-Require Authentication: true
+* Require Authentication: true
+* Request
+  <!--!!START SILENT -->
+  * Method: POST
+  * URL: /api/schedules
+  <!--!!END -->
+  <!--!!ADD -->
+  <!-- * Method: ? -->
+  <!-- * URL: ? -->
+  <!--!!END_ADD -->
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-Request
-
-Method: POST
-URL: /api/schedules
-Headers:
-
-Content-Type: application/json
-Body:
-```json
-{
-      "id": 1,
-      "start_time": "1:00",
-      "end_time": "8:00",
-      "date": "01-20-2024",
-      "user_id": 2,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36",
-    }
-```
-Successful Response
-
-Status Code: 201
-
-Headers:
-
-Content-Type: application/json
-Body:
-```json
-{
-      "id": 1,
-      "start_time": "1:00",
-      "end_time": "8:00",
-      "date": "01-20-2024",
-      "user_id": 2,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36",
-    }
-```
-Error Response: Body validation error
-
-Status Code: 400
-
-Headers:
-
-Content-Type: application/json
-Body:
-```json
-{
-  "message": "Bad Request",
-  "errors": {
-    "date": "Schedule date is required"
-    "start_time": "start time is required"
-    "end_time": "end time is required"
-    "user_id": "user id is required"
-  }
-}
-```
-## Update a schedule
-
-Updates and returns an existing schedule.
-
-Require Authentication: true
-
-Require proper authorization: schedule can only be changed by supervisor
-
-Request
-
-Method: PUT
-URL: /api/schedules/:scheduleId
-Headers:
-
-Content-Type: application/json
-Body:
-```json
-{
-      "id": 1,
-      "start_time": "1:00",
-      "end_time": "8:00",
-      "date": "01-20-2024",
-      "user_id": 2,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36",
-    } 
-```
-Successful Response
-
-Status Code: 200
-
-Headers:
-
-Content-Type: application/json
-Body:
-```json 
-{
-      "id": 1,
-      "start_time": "1:00",
-      "end_time": "8:00",
-      "date": "01-20-2024",
-      "user_id": 2,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36",
-    }
-```
-Error Response: Body validation error
-
-Status Code: 400
-
-Headers:
-
-Content-Type: application/json
-Body:
-```json
-{
-  "message": "Bad Request",
-  "errors": {
-    "date": "Schedule date is required"
-    "start_time": "start time is required"
-    "end_time": "end time is required"
-    "user_id": "user id is required"
-  }
-}
-```
-Error response: Couldn't find a Schedule with the specified id
-
-Status Code: 404
-
-Headers:
-
-Content-Type: application/json
-Body:
-```json
-{
-  "message": "Scheduled shift couldn't be found"
-}
-```
-## Delete a Schedule
-
-Deletes an existing schedule.
-
-Require Authentication: true
-
-Require proper authorization:  Shift can only be changed by supervisor
-Request
-
-Method: DELETE
-URL: /api/schedules/:shiftId
-Body: none
-Successful Response
-
-Status Code: 200
-
-Headers:
-
-Content-Type: application/json
-Body:
-```json
-{
-      "id": 1,
-      "start_time": "1:00",
-      "end_time": "8:00",
-      "date": "01-20-2024",
-      "user_id": 2,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36",
-    }
-```
-Error response: Couldn't find a schedule with the specified id
-
-Status Code: 404
-
-Headers:
-
-Content-Type: application/json
-Body:
-```json
-{
-  "message": "scheduled shift couldn't be found"
-}
-```
-# comments
-
-## Read all comments of the Current schedule
-
-Returns all the comments written for the current product.
-
-Require Authentication: true
-
-Require proper authorization:  comments can only be seen by the supervisor or the employee that wrote it
-
-Request
-
-Method: GET
-URL: /api/schedule/:scheduleId/comments
-Body: none
-Successful Response
-
-Status Code: 200
-
-Headers:
-
-Content-Type: application/json
-Body:
-```json
-{
-  "Comments": [
+    ```json
     {
-      "id": 1,
-      "body": "I cant work til 3",
-      "user_id": 1,
-      "schedule_id": 4,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36" ,
-      "User": {
-        "id": 1,
-        "username": "Jane234"
+      "day":  "2021-11-19"
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+       "id": 1,
+       "day": "2021-11-19 20:39:36",
+       "createdAt": "2021-11-19 20:39:36",
+       "updatedAt": "2021-11-19 20:39:36",
+         
+    }
+    ```
+
+
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Bad Request",
+      "errors": {
+        "day": "day is required"
+        "day": "day cannot be in the past"
       }
     }
-  ]
-}
-```
-Error response: Couldn't find a scheduled shift with the specified id
+    ```
 
-Status Code: 404
+## Shifts
 
-Headers:
+### Get all Shifts based on schedule id
 
-Content-Type: application/json
-Body:
-```json
-{
-  "message": "Scheduled shift couldn't be found"
-}
-```
-## Create a comment for a schedule based on the schedules id
+Returns all the Shifts based on the schedules id.
 
-Create and return a new comment for a schedule specified by id.
+* Require Authentication: false
+* Request
+  <!--!!START SILENT -->
+  * Method: GET
+  * URL: /api/schedules/:scheduleId/shifts
+  <!--!!END -->
+  <!--!!ADD -->
+  <!-- * Method: ? -->
+  <!-- * URL: ? -->
+  <!--!!END_ADD -->
+  * Body: none
 
-Require Authentication: true
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-Request
+    ```json
+    {
+          Shifts: [
+            {
+             "id": 1,
+             "startTime": "10:30",
+             "endTime": "15:30",
+             "userId": 1,
+             "createdAt": "2021-11-19 20:39:36",
+             "updatedAt": "2021-11-19 20:39:36"
+            }
+            User: [
+              {
+               "firstName": "Jane",
+               "lastName": "Doe"
+              }
+             }
+           ]
+        
+      
+    }
+    ```
 
-Method: POST
-URL: /api/schedules/:scheduleId/comments
-Headers:
+### Create a Shift
 
-Content-Type: application/json
-Body:
-```json
-{
-  "body": "I can only work past 2",
-}
-```
-Successful Response
+Creates and returns a new shift based on schedule id.
 
-Status Code: 201
+* Require Authentication: true
+* Request
+  <!--!!START SILENT -->
+  * Method: POST
+  * URL: /api/schedules/:scheduleId/shifts
+  <!--!!END -->
+  <!--!!ADD -->
+  <!-- * Method: ? -->
+  <!-- * URL: ? -->
+  <!--!!END_ADD -->
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-Headers:
+    ```json
+    {
+        "startTime": "10:30",
+        "endTime": "15:30",
+        "userId": 1
+      
+    }
+    ```
 
-Content-Type: application/json
-Body:
-```json
-{
-  "id": 1,
-  "body": 'I can only work past 2',
-  "userId": 1,
-  "scheduleId": 3,
-  "createdAt": "2021-11-19 20:39:36",
-  "updatedAt": "2021-11-19 20:39:36"
-}
-```
-Error Response: Body validation errors
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-Status Code: 400
+    ```json
+     {
+        "id": 1,
+        "startTime": "10:30",
+        "endTime": "15:30",
+        "userId": 1,
+        "createdAt": "2021-11-19 20:39:36",
+        "updatedAt": "2021-11-19 20:39:36"
+      
+    }
+    ```
 
-Headers:
 
-Content-Type: application/json
-Body:
-```json
-{
-  "message": "Bad Request",
-  "errors": {
-    "body": "body text is required",
-   
-  }
-}
-```
-Error response: Couldn't find a schedule with the specified id
 
-Status Code: 404
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-Headers:
+    ```json
+    {
+      "message": "Bad Request",
+      "errors": {
+        "startTime": "Start Time is required"
+        "EndTime": "End Time is required"
+        "startTime": Start time cannot be on or after EndTime
+      }
+    }
+    ```
 
-Content-Type: application/json
-Body:
-```json
-{
-  "message": "schedule couldn't be found"
-}
-```
-## Edit a Comment
+### Update a Shift
+
+Updates and returns an existing shift.
+
+* Require Authentication: true
+* Require proper authorization: Product must belong to the current user
+* Request
+  <!--!!START SILENT -->
+  * Method: PUT
+  * URL: /api/shift/:shiftId
+  <!--!!END -->
+  <!--!!ADD -->
+  <!-- * Method: ? -->
+  <!-- * URL: ? -->
+  <!--!!END_ADD -->
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+   ```json
+    {
+        "startTime": "10:30",
+        "endTime": "15:30",
+        "userId": 1
+      
+    }
+    ```
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+   ```json
+     {
+        "id": 1,
+        "startTime": "10:30",
+        "endTime": "15:30",
+        "userId": 1,
+        "createdAt": "2021-11-19 20:39:36",
+        "updatedAt": "2021-11-19 20:39:36"
+      
+    }
+    ```
+
+* Error Response: Body validation error
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Bad Request",
+      "errors": {
+        "startTime": "Start Time is required"
+        "EndTime": "End Time is required"
+        "startTime": Start time cannot be on or after EndTime
+      }
+    }
+    ```
+
+* Error response: Couldn't find a shift with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Shift couldn't be found"
+    }
+    ```
+
+### Delete a Shift
+
+Deletes an existing product.
+
+* Require Authentication: true
+* Require proper authorization: Only the supervisor can change the shift
+* Request
+  <!--!!START SILENT -->
+  * Method: DELETE
+  * URL: /api/shift/:shiftId
+  <!--!!END -->
+  <!--!!ADD -->
+  <!-- * Method: ? -->
+  <!-- * URL: ? -->
+  <!--!!END_ADD -->
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+     {
+        "id": 1,
+        "startTime": "10:30",
+        "endTime": "15:30",
+        "userId": 1,
+        "createdAt": "2021-11-19 20:39:36",
+        "updatedAt": "2021-11-19 20:39:36"
+      
+    }
+    ```
+
+* Error response: Couldn't find a Shift with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Shift couldn't be found"
+    }
+    ```
+
+## Comments
+
+### Read all Comments of the Current Shift
+
+Returns all the comments written for the current shift.
+
+* Require Authentication: true
+* Request
+  <!--!!START SILENT -->
+  * Method: GET
+  * URL: /api/shift/:shiftId/comments
+  <!--!!END -->
+  <!--!!ADD -->
+  <!-- * Method: ? -->
+  <!-- * URL: ? -->
+  <!--!!END_ADD -->
+  * Body: none
+
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "comments": [
+        {
+          "id": 1,
+          "body": "I cant work on this day!",
+          "userId": 1,
+          "shiftId": 1,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36" ,
+          "User": {
+            "id": 1,
+            "firstName": "Cobie"
+            "lastName": "Mel"
+          }
+        }
+      ]
+    }
+    ```
+* Error response: Couldn't find a Shift with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Shift couldn't be found"
+    }
+    ```
+### Create a Comment for a Shift based on the Shift's id
+
+Create and return a new comment for a shift specified by id.
+
+* Require Authentication: true
+* Request
+  <!--!!START SILENT -->
+  * Method: POST
+  * URL: /api/shift/:shiftId/comments
+  <!--!!END -->
+  <!--!!ADD -->
+  <!-- * Method: ? -->
+  <!-- * URL: ? -->
+  <!--!!END_ADD -->
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "body": "I have a doctors appointment this day",
+    }
+    ```
+
+* Successful Response
+  * Status Code: 201
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+   {
+          "id": 1,
+          "body": "I have a doctors appointment this day",
+          "userId": 1,
+          "shiftId": 1,
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36" 
+    }
+    ```
+
+* Error Response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Bad Request",
+      "errors": {
+        "body": "Body text is required"
+        
+      }
+    }
+    ```
+
+* Error response: Couldn't find a Shift with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
+
+    ```json
+    {
+      "message": "Shift couldn't be found"
+    }
+    ```
+
+### Edit a Comment
 
 Update and return an existing comment.
 
-Require Authentication: true
+* Require Authentication: true
+* Require proper authorization: Comment must belong to the current user
+* Request
+  <!--!!START SILENT -->
+  * Method: PUT
+  * URL: /api/comments/:commentId
+  <!--!!END -->
+  <!--!!ADD -->
+  <!-- * Method: ? -->
+  <!-- * URL: ? -->
+  <!--!!END_ADD -->
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-Require proper authorization: Comment must belong to the current user
+    ```json
+    {
+      "comment": "I am good I canceled the appointment",
+    }
+    ```
 
-Request
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-Method: PUT
-URL: /api/comments/:commentId
-Headers:
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "shiftId": 1,
+      "body": "I am good I canceled the appointment",
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-20 10:06:40"
+    }
+    ```
 
-Content-Type: application/json
-Body:
-```json
-{
-  "body": "I cant work this day",
-}
-```
-Successful Response
+* Error Response: Body validation errors
+  * Status Code: 400
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-Status Code: 200
+    ```json
+    {
+      "message": "Bad Request",
+      "errors": {
+        "body": "Body text is required",
+      }
+    }
+    ```
 
-Headers:
+* Error response: Couldn't find a Comment with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-Content-Type: application/json
-Body:
-```json
-{
-  "id": 1,
-  "body": 'I can only work past 2',
-  "userId": 1,
-  "scheduleId": 3,
-  "createdAt": "2021-11-19 20:39:36",
-  "updatedAt": "2021-11-19 20:39:36"
-}
-```
-Error Response: Body validation errors
+    ```json
+    {
+      "message": "Comment couldn't be found"
+    }
+    ```
 
-Status Code: 400
-
-Headers:
-
-Content-Type: application/json
-Body:
-```json
-{
-  "message": "Bad Request",
-  "errors": {
-    "body": "body text is required",
-  }
-}
-```
-Error response: Couldn't find a Comment with the specified id
-
-Status Code: 404
-
-Headers:
-
-Content-Type: application/json
-Body:
-```json
-{
-  "message": "Comment couldn't be found"
-}
-```
-## Delete a Comment
+### Delete a Comment
 
 Delete an existing comment.
 
-Require Authentication: true
+* Require Authentication: true
+* Require proper authorization: Comment must belong to the current user
+* Request
+  <!--!!START SILENT -->
+  * Method: DELETE
+  * URL: /api/comments/:commentId
+  <!--!!END -->
+  <!--!!ADD -->
+  <!-- * Method: ? -->
+  <!-- * URL: ? -->
+  <!--!!END_ADD -->
+  * Body: none
 
-Require proper authorization: Comment must belong to the current user
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-Request
+    ```json
+    {
+      "id": 1,
+      "userId": 1,
+      "shiftId": 1,
+      "body": "I am good I canceled the appointment",
+      "createdAt": "2021-11-19 20:39:36",
+      "updatedAt": "2021-11-20 10:06:40"
+    }
+    ```
 
-Method: DELETE
-URL: /api/comments/:commentId
-Body: none
-Successful Response
+* Error response: Couldn't find a Comment with the specified id
+  * Status Code: 404
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-Status Code: 200
+    ```json
+    {
+      "message": "Comment couldn't be found"
+    }
+    ```
 
-Headers:
 
-Content-Type: application/json
-Body:
 
-```json
-  {
-  "id": 1,
-  "body": 'I can only work past 2',
-  "userId": 1,
-  "scheduleId": 3,
-  "createdAt": "2021-11-19 20:39:36",
-  "updatedAt": "2021-11-19 20:39:36"
-}
-```
+### Get all  owned by the Current User
 
-Error response: Couldn't find a Comment with the specified id
+Returns all the products owned (created) by the current user.
 
-Status Code: 404
+* Require Authentication: true
+* Request
+  <!--!!START SILENT -->
+  * Method: GET
+  * URL: /api/spots/current
+  <!--!!END -->
+  <!--!!ADD -->
+  <!-- * Method: ? -->
+  <!-- * URL: ? -->
+  <!--!!END_ADD -->
+  * Body: none
 
-Headers:
+* Successful Response
+  * Status Code: 200
+  * Headers:
+    * Content-Type: application/json
+  * Body:
 
-Content-Type: application/json
-Body:
-```json
-{
-  "message": "Comment couldn't be found"
-}
-```
+      ```json
+    {
+      "Posts": [
+        {
+          "id": 1,
+          "sellerId": 1,
+          "productName": "Vintage Y2K Blouse",
+          "desc": "This vintage top is in near mint condition!",
+          "categoryId": "women-top",
+          "price": "20",
+          "avgRating": 4.5,
+          "previewImage": "image url"
+          "createdAt": "2021-11-19 20:39:36",
+          "updatedAt": "2021-11-19 20:39:36",
+        }
+      ]
+    }
+    ```
+
