@@ -1,6 +1,6 @@
-#Schedules
+# Schedules
 
-Get all schedules
+## Get all schedules
 
 Returns all the schedules.
 
@@ -35,16 +35,16 @@ Body:
   ]
 }
 ```
-Get schedule by date
+## Get schedule by id
 
-Returns schedule for the date given
+Returns schedule for the id given
 
 Require Authentication: false
 
 Request
 
 Method: GET
-URL: /api/schedules/${date}
+URL: /api/schedules/:id
 Body: none
 Successful Response
 
@@ -69,7 +69,7 @@ Body:
 ]
 }
 ```
-Create a Schedule
+## Create a Schedule
 
 Creates and returns a new Schedule.
 
@@ -132,7 +132,7 @@ Body:
   }
 }
 ```
-Update a schedule
+##. Update a schedule
 
 Updates and returns an existing schedule.
 
@@ -210,7 +210,7 @@ Body:
   "message": "Scheduled shift couldn't be found"
 }
 ```
-Delete a Shift
+## Delete a Schedule
 
 Deletes an existing schedule.
 
@@ -254,9 +254,9 @@ Body:
   "message": "scheduled shift couldn't be found"
 }
 ```
-comments
+# comments
 
-Read all comments of the Current schedule
+## Read all comments of the Current schedule
 
 Returns all the comments written for the current product.
 
@@ -308,7 +308,7 @@ Body:
   "message": "Scheduled shift couldn't be found"
 }
 ```
-Create a comment for a schedule based on the schedules id
+## Create a comment for a schedule based on the schedules id
 
 Create and return a new comment for a schedule specified by id.
 
@@ -375,7 +375,7 @@ Body:
   "message": "schedule couldn't be found"
 }
 ```
-Edit a Comment
+## Edit a Comment
 
 Update and return an existing comment.
 
@@ -443,7 +443,7 @@ Body:
   "message": "Comment couldn't be found"
 }
 ```
-Delete a Comment
+## Delete a Comment
 
 Delete an existing comment.
 
