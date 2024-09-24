@@ -1,4 +1,4 @@
-PRODUCTS
+#Schedules
 
 Get all schedules
 
